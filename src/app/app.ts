@@ -1,9 +1,11 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterModule } from '@angular/router';
+import { Sidenavbar } from './Navbar/sidenavbar/sidenavbar';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [RouterModule, Sidenavbar],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

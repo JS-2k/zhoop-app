@@ -1,0 +1,7 @@
+/* We can use the sticky position to keep the profile card in view on larger screens while scrolling */
+@media (min-width: 1024px) {
+    .sticky {
+        position: -webkit-sticky;
+        position: sticky;
+    }
+}

@@ -1,0 +1,90 @@
+<div class="flex h-full bg-slate-50 text-gray-800">
+  <!-- Sidebar with conversation list -->
+  <div class="w-full sm:w-80 lg:w-96 flex-shrink-0 bg-white border-r border-gray-200 flex flex-col">
+    <!-- Header -->
+    <div class="p-4 border-b border-gray-200">
+      <h1 class="text-2xl font-bold text-gray-900">Messages</h1>
+    </div>
+
+    <!-- Conversation List -->
+    <div class="flex-grow overflow-y-auto">
+      <div *ngIf="conversations$ | async as conversations">
+        <a *ngFor="let convo of conversations" [routerLink]="['/customer/messages', convo.providerId]"
+          [ngClass]="{'bg-blue-50 border-r-4 border-blue-500': (activeConversation$ | async)?.providerId === convo.providerId, 'hover:bg-gray-100': (activeConversation$ | async)?.providerId !== convo.providerId}"
+          class="flex items-center p-4 cursor-pointer transition-colors duration-200 border-b border-gray-100">
+          <img [src]="convo.provider.image" alt="{{ convo.provider.name }}" class="w-12 h-12 rounded-full object-cover mr-4">
+          <div class="flex-grow">
+            <div class="flex justify-between items-center">
+              <h3 class="font-semibold text-gray-900">{{ convo.provider.name }}</h3>
+              <span class="text-xs text-gray-500">{{ convo.timestamp }}</span>
+            </div>
+            <p class="text-sm text-gray-600 truncate">{{ convo.lastMessage }}</p>
+          </div>
+          <div *ngIf="convo.unread > 0" class="ml-3 w-5 h-5 bg-blue-600 text-white text-xs rounded-full flex items-center justify-center font-bold">
+            {{ convo.unread }}
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main chat area -->
+  <div class="flex-grow flex flex-col" *ngIf="activeConversation$ | async as activeConvo; else noSelection">
+    <!-- Chat Header -->
+    <div class="flex items-center p-4 bg-white border-b border-gray-200 shadow-sm">
+      <img [src]="activeConvo.provider.image" alt="{{ activeConvo.provider.name }}" class="w-10 h-10 rounded-full object-cover mr-4">
+      <div class="flex-grow">
+        <h2 class="text-lg font-bold text-gray-900">{{ activeConvo.provider.name }}</h2>
+        <p class="text-sm text-gray-500">{{ activeConvo.provider.specialty }}</p>
+      </div>
+      <button class="text-gray-500 hover:text-blue-600 p-2 rounded-full transition-colors duration-200">
+        <i class="ri-vidicon-line text-2xl"></i>
+      </button>
+    </div>
+
+    <!-- Messages -->
+    <div class="flex-grow p-6 overflow-y-auto">
+      <div class="space-y-6">
+        <!-- Message from Provider -->
+        <div class="flex items-start" *ngIf="activeConvo.messages?.length > 0">
+          <img [src]="activeConvo.provider.image" alt="Provider" class="w-8 h-8 rounded-full object-cover mr-3">
+          <div class="bg-gray-200 rounded-lg rounded-tl-none p-3 max-w-lg">
+            <p class="text-sm">{{ activeConvo.messages[0].text }}</p>
+          </div>
+        </div>
+
+        <!-- Message from User -->
+        <!-- <div class="flex items-start justify-end">
+          <div class="bg-blue-600 text-white rounded-lg rounded-br-none p-3 max-w-lg">
+            <p class="text-sm">This is a reply from the user.</p>
+          </div>
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=400" alt="User" class="w-8 h-8 rounded-full object-cover ml-3">
+        </div> -->
+
+        <div *ngIf="activeConvo.isNew" class="text-center text-gray-500 py-8">
+          <p>This is the start of your conversation with {{ activeConvo.provider.name }}.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message Input -->
+    <div class="p-4 bg-white border-t border-gray-200">
+      <div class="relative">
+        <input type="text" placeholder="Type your message..."
+          class="w-full py-3 pl-4 pr-12 bg-gray-100 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow">
+        <button class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors">
+          <i class="ri-send-plane-fill text-xl"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Placeholder for when no conversation is selected -->
+  <ng-template #noSelection>
+    <div class="flex-grow flex flex-col items-center justify-center text-center text-gray-500 p-8">
+      <i class="ri-message-3-line text-7xl text-gray-300"></i>
+      <h2 class="mt-4 text-2xl font-semibold">Select a conversation</h2>
+      <p class="mt-2 max-w-sm">Choose from your existing conversations or start a new one by contacting a service provider.</p>
+    </div>
+  </ng-template>
+</div>

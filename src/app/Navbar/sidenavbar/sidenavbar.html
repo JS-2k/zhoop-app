@@ -1,0 +1,28 @@
+<!-- Sidebar container with group for hover effects -->
+<div class="group h-screen p-2 bg-gray-900 text-gray-200 w-16 hover:w-56 transition-all duration-300 ease-in-out overflow-hidden">
+  <!-- Logo -->
+  <div class="flex items-center h-14 px-2">
+    <i class="ri-flashlight-line text-2xl text-blue-400"></i>
+    <span class="ml-4 text-xl font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-in-out">Zhoop</span>
+  </div>
+
+  <!-- Customer Menu -->
+  <ul class="mt-6 space-y-1" *ngIf="userRole === 'customer'">
+    <li *ngFor="let item of customerMenu">
+      <a [routerLink]="item.route" routerLinkActive="active" class="flex items-center p-2 rounded-lg hover:bg-gray-700">
+        <i class="text-xl w-10 text-center" [class]="item.icon"></i>
+        <span class="ml-2 text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-in-out">{{ item.text }}</span>
+      </a>
+    </li>
+  </ul>
+
+  <!-- Provider Menu -->
+  <ul class="mt-6 space-y-1" *ngIf="userRole === 'provider'">
+    <li *ngFor="let item of providerMenu">
+      <a [routerLink]="item.route" routerLinkActive="active" class="flex items-center p-2 rounded-lg hover:bg-gray-700">
+        <i class="text-xl w-10 text-center" [class]="item.icon"></i>
+        <span class="ml-2 text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-in-out">{{ item.text }}</span>
+      </a>
+    </li>
+  </ul>
+</div>
